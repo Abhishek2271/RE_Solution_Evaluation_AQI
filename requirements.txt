@@ -1,0 +1,13 @@
+# Versions already available in the user's gpu_enabled Conda environment.
+# Reuse its CUDA-enabled torch installation; do not replace it with CPU torch.
+docling==2.102.1
+langextract[openai]==1.7.1
+openai==1.101.0
+openpyxl==3.1.5
+python-dotenv==1.1.0
+textX==4.1.0
+
+
+# Local web interface; already installed in gpu_enabled.
+Flask==3.0.3
+pypdf==6.0.0

@@ -1,0 +1,116 @@
+{
+  "classification_version": "1",
+  "source": {
+    "file": "source\\requirement_strength.pptx",
+    "slide": 1,
+    "sha256": "8d50b594b2ddca3a11c1b4c9315beb02214699a24f7bc3a42bd308b337671668"
+  },
+  "categories": {
+    "binding_obligation": {
+      "category_id": "binding_obligation",
+      "name": "Binding obligation",
+      "strength": "Very high",
+      "cues": [
+        "must",
+        "shall",
+        "is to",
+        "are to",
+        "has to",
+        "may only",
+        "is required"
+      ],
+      "interpretation": "The action or condition must be fulfilled.",
+      "requirement_type": "Binding requirement",
+      "extraction_class": "requirement",
+      "modalities": [
+        "shall"
+      ]
+    },
+    "context_dependent": {
+      "category_id": "context_dependent",
+      "name": "Usually required / context-dependent",
+      "strength": "High",
+      "cues": [
+        "may be required",
+        "is required",
+        "is expected"
+      ],
+      "interpretation": "Usually indicates a requirement, but the context should be checked.",
+      "requirement_type": "Usually binding",
+      "extraction_class": "context_dependent_requirement",
+      "modalities": [
+        "context_dependent"
+      ]
+    },
+    "recommendation": {
+      "category_id": "recommendation",
+      "name": "Recommendation / best practice",
+      "strength": "Medium",
+      "cues": [
+        "should",
+        "is recommended",
+        "preferably",
+        "expediently"
+      ],
+      "interpretation": "Expected or recommended action, but exceptions may be possible.",
+      "requirement_type": "Recommended requirement",
+      "extraction_class": "recommendation",
+      "modalities": [
+        "should",
+        "should_not"
+      ]
+    },
+    "permission": {
+      "category_id": "permission",
+      "name": "Permission / optional action",
+      "strength": "Low",
+      "cues": [
+        "may",
+        "is permitted",
+        "can be used",
+        "is allowed"
+      ],
+      "interpretation": "The action is permitted but not mandatory.",
+      "requirement_type": "Optional requirement",
+      "extraction_class": "permission",
+      "modalities": [
+        "may"
+      ]
+    },
+    "capability": {
+      "category_id": "capability",
+      "name": "Capability / possibility",
+      "strength": "Low / informative",
+      "cues": [
+        "can",
+        "is possible",
+        "enables",
+        "can if needed"
+      ],
+      "interpretation": "Describes a capability or possibility, but normally not an obligation.",
+      "requirement_type": "Informative statement",
+      "extraction_class": "informative_statement",
+      "modalities": [
+        "can"
+      ]
+    },
+    "prohibition": {
+      "category_id": "prohibition",
+      "name": "Prohibition / restriction",
+      "strength": "Very high",
+      "cues": [
+        "must not",
+        "may not",
+        "is not permitted",
+        "is prohibited",
+        "must under no circumstances"
+      ],
+      "interpretation": "The action is prohibited or restricted.",
+      "requirement_type": "Binding prohibition",
+      "extraction_class": "requirement",
+      "modalities": [
+        "shall_not"
+      ]
+    }
+  }
+}

@@ -1,0 +1,1022 @@
+Project RNI_Requirements {
+
+    RequirementClassification: [mandatory],
+
+    Variables: [        
+        subscriptionType,
+        notificationType,
+        requestTestNotification,
+        callbackReference,
+        websockNotifConfig,
+        hoStatus,
+        nrNeighCellMeasInfo,
+        eutraNeighCellMeasInfo,
+        apiName,
+        apiVersion,
+        string,
+		notations
+    ],
+
+    Objects: [
+        PlmnInfo_attributes: { Description: "Attributes of PlmnInfo." },
+        RabInfo_attributes: { Description: "Attributes of RabInfo." },
+        S1BearerInfo_attributes: { Description: "Attributes of S1BearerInfo." },
+        L2Meas_attributes: { Description: "Attributes of L2Meas." },
+        CellChangeNotification_attributes: { Description: "Attributes of CellChangeNotification." },
+        RabEstNotification_attributes: { Description: "Attributes of RabEstNotification." },
+        RabModNotification_attributes: { Description: "Attributes of RabModNotification." },
+        RabRelNotification_attributes: { Description: "Attributes of RabRelNotification." },
+        MeasRepUeNotification_attributes: { Description: "Attributes of MeasRepUeNotification." },
+        MeasTaNotification_attributes: { Description: "Attributes of MeasTaNotification." },
+        CaReconfNotification_attributes: { Description: "Attributes of CaReconfNotification." },
+        S1BearerNotification_attributes: { Description: "Attributes of S1BearerNotification." },
+        NrMeasRepUeNotification_attributes: { Description: "Attributes of NrMeasRepUeNotification." },
+        _links: { Description: "Link information identified by the supplied source attributes." },
+        self_URI: { Description: "Self URI, used where the supplied subject explicitly identifies a self link." },
+        URI: { Description: "Subscription URI referred to without a more specific field name." },
+        resource_representations: { Description: "Resource representations referred to in the source clause." },
+        response: { Description: "Response associated with the request in the enclosing source context." },
+        Trigger_enumeration: { Description: "Enumeration identified as Trigger in the supplied source attributes." },
+        JSON_content_format: { Description: "JSON content format." },
+        HTTP_without_TLS: { Description: "HTTP communication without TLS." },
+        additional_information: { Description: "Further information provided in ProblemDetails.detail." },
+        resource_URI: { Description: "URI of the resource referred to in the source requirement." },
+        HTTP_Location_header_field: { Description: "HTTP Location header field." }
+    ],
+
+    Components: [
+        service_consumer,
+        RNI_API,
+        resource,
+        method,
+		data_structures
+    ],
+
+    ObjectAttribute: [
+        included,
+        included_in_subscription_request
+    ],
+
+    Verbs: [      
+        be_used_in,
+        follow,
+        be_set_to,
+        set,
+        be_included_only_in,
+        be_unique_within,
+        be_included_in,
+        include,
+        be_set_according_to,
+        be_included,
+        be_supported,
+        satisfy,
+        have,
+        support,
+        be_used,
+        be_supported_or_used,
+        require,
+        be_provided_in,
+        be_returned_in,
+		provided
+    ],
+
+    Requirements: [
+
+        /* Source ID: REQ-0001 */
+        /* NLP: This clause defines data structures that shall be used in the resource representations. */
+        Requirement: REQ_0001
+        RequirementClassification: mandatory
+        {
+            THE "data structures defined in this clause" SHALL be_used_in THE resource_representations
+        },
+
+        /* Source ID: REQ-0002 */
+        /* NLP: The attributes of the PlmnInfo shall follow the notations provided in table 6.2.2-1. */
+        Requirement: REQ_0002
+        RequirementClassification: mandatory
+        {
+            THE PlmnInfo_attributes SHALL follow THE notations provided IN "table 6.2.2-1"
+        },
+
+        /* Source ID: REQ-0006 */
+        /* NLP: The attributes of the RabInfo shall follow the notations provided in table 6.2.3-1. */
+        Requirement: REQ_0006
+        RequirementClassification: mandatory
+        {
+            THE RabInfo_attributes SHALL follow THE notations provided IN "table 6.2.3-1"
+        },
+
+        /* Source ID: REQ-0023 */
+        /* NLP: The attributes of the S1BearerInfo shall follow the notations provided in table 6.2.4-1. */
+        Requirement: REQ_0023
+        RequirementClassification: mandatory
+        {
+            THE S1BearerInfo_attributes SHALL follow THE notations provided IN "table 6.2.4-1"
+        },
+
+        /* Source ID: REQ-0039 */
+        /* NLP: The attributes of the L2Meas shall follow the notations provided in table 6.2.4a-1. */
+        Requirement: REQ_0039
+        RequirementClassification: mandatory
+        {
+            THE L2Meas_attributes SHALL follow THE notations provided IN "table 6.2.4a-1"
+        },
+
+        /* Source ID: REQ-0079 */
+        /* NLP: Shall be set to "CellChangeSubscription". */
+        Requirement: REQ_0079
+        RequirementClassification: mandatory
+        {
+            THE subscriptionType SHALL be_set_to "CellChangeSubscription"
+        },
+
+        /* Source ID: REQ-0080 */
+        /* NLP: Shall be set to TRUE by the service consumer to request a test notification via HTTP on the callbackReference URI, specified in ETSI GS MEC 009 [6], as described in clause 6.12a. */
+        Requirement: REQ_0080
+        RequirementClassification: mandatory
+        {
+            IF "the service consumer requests a test notification via HTTP on the callbackReference URI" THE service_consumer SHALL set THE requestTestNotification TO "TRUE" Comment: "As specified in ETSI GS MEC 009 [6] and described in clause 6.12a."
+        },
+
+        /* Source ID: REQ-0081 */
+        /* NLP: This shall be only included in the HTTP responses and in HTTP PUT requests. */
+        Requirement: REQ_0081
+        RequirementClassification: mandatory
+        {
+            THE _links SHALL be_included_only_in "HTTP responses and HTTP PUT requests"
+        },
+
+        /* Source ID: REQ-0082 */
+        /* NLP: The URI shall be unique within the RNI API as it acts as an ID for the subscription. */
+        Requirement: REQ_0082
+        RequirementClassification: mandatory
+        {
+            THE self_URI SHALL be_unique_within THE RNI_API Comment: "The URI acts as an ID for the subscription."
+        },
+
+        /* Source ID: REQ-0083 */
+        /* NLP: Any filtering criteria from below, which is included in the request, shall also be included in the response. */
+        Requirement: REQ_0083
+        RequirementClassification: mandatory
+        {
+            IF "a filtering criterion from the referenced list is included in the request" THE "same filtering criterion" SHALL be_included_in THE response
+        },
+
+        /* Source ID: REQ-0084 */
+        /* NLP: In case hoStatus is not included in the subscription request, the default value 3 = COMPLETED shall be used and included in the response: 1 = IN_PREPARATION. 2 = IN_EXECUTION. 3 = COMPLETED. 4 = REJECTED. 5 = CANCELLED. */
+        Requirement: REQ_0084
+        RequirementClassification: mandatory
+        {
+            IN CASE OF NOT hoStatus IS included_in_subscription_request THE response SHALL include THE hoStatus WITH "default value 3 = COMPLETED" Comment: "hoStatus enumeration: 1 = IN_PREPARATION; 2 = IN_EXECUTION; 3 = COMPLETED; 4 = REJECTED; 5 = CANCELLED."
+        },
+
+        /* Source ID: REQ-0085 */
+        /* NLP: At least one of callbackReference and websockNotifConfig shall be provided by the service consumer. */
+        Requirement: REQ_0085
+        RequirementClassification: mandatory
+        {
+            THE service_consumer SHALL PROVIDE "at least one of callbackReference and websockNotifConfig"
+        },
+
+        /* Source ID: REQ-0086 */
+        /* NLP: Shall be set to "RabEstSubscription". */
+        Requirement: REQ_0086
+        RequirementClassification: mandatory
+        {
+            THE subscriptionType SHALL be_set_to "RabEstSubscription"
+        },
+
+        /* Source ID: REQ-0087 */
+        /* NLP: Shall be set to TRUE by the service consumer to request a test notification via HTTP on the callbackReference URI, specified in ETSI GS MEC 009 [6], as described in clause 6.12a. */
+        Requirement: REQ_0087
+        RequirementClassification: mandatory
+        {
+            IF "the service consumer requests a test notification via HTTP on the callbackReference URI" THE service_consumer SHALL set THE requestTestNotification TO "TRUE" Comment: "As specified in ETSI GS MEC 009 [6] and described in clause 6.12a."
+        },
+
+        /* Source ID: REQ-0088 */
+        /* NLP: This shall be only included in the HTTP responses and in HTTP PUT requests. */
+        Requirement: REQ_0088
+        RequirementClassification: mandatory
+        {
+            THE _links SHALL be_included_only_in "HTTP responses and HTTP PUT requests"
+        },
+
+        /* Source ID: REQ-0089 */
+        /* NLP: The URI shall be unique within the RNI API as it acts as an ID for the subscription. */
+        Requirement: REQ_0089
+        RequirementClassification: mandatory
+        {
+            THE URI SHALL be_unique_within THE RNI_API Comment: "The URI acts as an ID for the subscription."
+        },
+
+        /* Source ID: REQ-0090 */
+        /* NLP: Any filtering criteria from below, which is included in the request, shall also be included in the response. */
+        Requirement: REQ_0090
+        RequirementClassification: mandatory
+        {
+            IF "a filtering criterion from the referenced list is included in the request" THE "same filtering criterion" SHALL be_included_in THE response
+        },
+
+        /* Source ID: REQ-0091 */
+        /* NLP: At least one of callbackReference and websockNotifConfig shall be provided by the service consumer. */
+        Requirement: REQ_0091
+        RequirementClassification: mandatory
+        {
+            THE service_consumer SHALL PROVIDE "at least one of callbackReference and websockNotifConfig"
+        },
+
+        /* Source ID: REQ-0092 */
+        /* NLP: Shall be set to "RabModSubscription". */
+        Requirement: REQ_0092
+        RequirementClassification: mandatory
+        {
+            THE subscriptionType SHALL be_set_to "RabModSubscription"
+        },
+
+        /* Source ID: REQ-0093 */
+        /* NLP: Shall be set to TRUE by the service consumer to request a test notification via HTTP on the callbackReference URI, specified in ETSI GS MEC 009 [6], as described in clause 6.12a. */
+        Requirement: REQ_0093
+        RequirementClassification: mandatory
+        {
+            IF "the service consumer requests a test notification via HTTP on the callbackReference URI" THE service_consumer SHALL set THE requestTestNotification TO "TRUE" Comment: "As specified in ETSI GS MEC 009 [6] and described in clause 6.12a."
+        },
+
+        /* Source ID: REQ-0094 */
+        /* NLP: This shall be only included in the HTTP responses and in HTTP PUT requests. */
+        Requirement: REQ_0094
+        RequirementClassification: mandatory
+        {
+            THE _links SHALL be_included_only_in "HTTP responses and HTTP PUT requests"
+        },
+
+        /* Source ID: REQ-0095 */
+        /* NLP: The URI shall be unique within the RNI API as it acts as an ID for the subscription. */
+        Requirement: REQ_0095
+        RequirementClassification: mandatory
+        {
+            THE self_URI SHALL be_unique_within THE RNI_API Comment: "The URI acts as an ID for the subscription."
+        },
+
+        /* Source ID: REQ-0096 */
+        /* NLP: Any filtering criteria from below, which is included in the request, shall also be included in the response. */
+        Requirement: REQ_0096
+        RequirementClassification: mandatory
+        {
+            IF "a filtering criterion from the referenced list is included in the request" THE "same filtering criterion" SHALL be_included_in THE response
+        },
+
+        /* Source ID: REQ-0097 */
+        /* NLP: At least one of callbackReference and websockNotifConfig shall be provided by the service consumer. */
+        Requirement: REQ_0097
+        RequirementClassification: mandatory
+        {
+            THE service_consumer SHALL PROVIDE "at least one of callbackReference and websockNotifConfig"
+        },
+
+        /* Source ID: REQ-0098 */
+        /* NLP: Shall be set to "RabRelSubscription". */
+        Requirement: REQ_0098
+        RequirementClassification: mandatory
+        {
+            THE subscriptionType SHALL be_set_to "RabRelSubscription"
+        },
+
+        /* Source ID: REQ-0099 */
+        /* NLP: This shall be included both in the request and in response. */
+        Requirement: REQ_0099
+        RequirementClassification: mandatory
+        {
+            THE callbackReference SHALL be_included_in "both the request and the response"
+        },
+
+        /* Source ID: REQ-0100 */
+        /* NLP: This shall be only included in the HTTP responses and in HTTP PUT requests. */
+        Requirement: REQ_0100
+        RequirementClassification: mandatory
+        {
+            THE _links SHALL be_included_only_in "HTTP responses and HTTP PUT requests"
+        },
+
+        /* Source ID: REQ-0101 */
+        /* NLP: The URI shall be unique within the RNI API as it acts as an ID for the subscription. */
+        Requirement: REQ_0101
+        RequirementClassification: mandatory
+        {
+            THE URI SHALL be_unique_within THE RNI_API Comment: "The URI acts as an ID for the subscription."
+        },
+
+        /* Source ID: REQ-0102 */
+        /* NLP: Any filtering criteria from below, which is included in the request, shall also be included in the response. */
+        Requirement: REQ_0102
+        RequirementClassification: mandatory
+        {
+            IF "a filtering criterion from the referenced list is included in the request" THE "same filtering criterion" SHALL be_included_in THE response
+        },
+
+        /* Source ID: REQ-0103 */
+        /* NLP: At least one of callbackReference and websockNotifConfig shall be provided by the service consumer. */
+        Requirement: REQ_0103
+        RequirementClassification: mandatory
+        {
+            THE service_consumer SHALL PROVIDE "at least one of callbackReference and websockNotifConfig"
+        },
+
+        /* Source ID: REQ-0104 */
+        /* NLP: Shall be set to "MeasRepUeSubscription". */
+        Requirement: REQ_0104
+        RequirementClassification: mandatory
+        {
+            THE subscriptionType SHALL be_set_to "MeasRepUeSubscription"
+        },
+
+        /* Source ID: REQ-0105 */
+        /* NLP: This shall be included both in the request and in response. */
+        Requirement: REQ_0105
+        RequirementClassification: mandatory
+        {
+            THE callbackReference SHALL be_included_in "both the request and the response"
+        },
+
+        /* Source ID: REQ-0106 */
+        /* NLP: This shall be only included in the HTTP responses and in HTTP PUT requests. */
+        Requirement: REQ_0106
+        RequirementClassification: mandatory
+        {
+            THE _links SHALL be_included_only_in "HTTP responses and HTTP PUT requests"
+        },
+
+        /* Source ID: REQ-0107 */
+        /* NLP: The URI shall be unique within the RNI API as it acts as an ID for the subscription. */
+        Requirement: REQ_0107
+        RequirementClassification: mandatory
+        {
+            THE self_URI SHALL be_unique_within THE RNI_API Comment: "The URI acts as an ID for the subscription."
+        },
+
+        /* Source ID: REQ-0108 */
+        /* NLP: Any filtering criteria from below, which is included in the request, shall also be included in the response. */
+        Requirement: REQ_0108
+        RequirementClassification: mandatory
+        {
+            IF "a filtering criterion from the referenced list is included in the request" THE "same filtering criterion" SHALL be_included_in THE response
+        },
+
+        /* Source ID: REQ-0109 */
+        /* NLP: At least one of callbackReference and websockNotifConfig shall be provided by the service consumer. */
+        Requirement: REQ_0109
+        RequirementClassification: mandatory
+        {
+            THE service_consumer SHALL PROVIDE "at least one of callbackReference and websockNotifConfig"
+        },
+
+        /* Source ID: REQ-0110 */
+        /* NLP: Shall be set to "MeasTaSubscription". */
+        Requirement: REQ_0110
+        RequirementClassification: mandatory
+        {
+            THE subscriptionType SHALL be_set_to "MeasTaSubscription"
+        },
+
+        /* Source ID: REQ-0111 */
+        /* NLP: Shall be set to TRUE by the service consumer to request a test notification via HTTP on the callbackReference URI, specified in ETSI GS MEC 009 [6], as described in clause 6.12a. */
+        Requirement: REQ_0111
+        RequirementClassification: mandatory
+        {
+            IF "the service consumer requests a test notification via HTTP on the callbackReference URI" THE service_consumer SHALL set THE requestTestNotification TO "TRUE" Comment: "As specified in ETSI GS MEC 009 [6] and described in clause 6.12a."
+        },
+
+        /* Source ID: REQ-0112 */
+        /* NLP: This shall be only included in the HTTP responses and in HTTP PUT requests. */
+        Requirement: REQ_0112
+        RequirementClassification: mandatory
+        {
+            THE _links SHALL be_included_only_in "HTTP responses and HTTP PUT requests"
+        },
+
+        /* Source ID: REQ-0113 */
+        /* NLP: The URI shall be unique within the RNI API as it acts as an ID for the subscription. */
+        Requirement: REQ_0113
+        RequirementClassification: mandatory
+        {
+            THE URI SHALL be_unique_within THE RNI_API Comment: "The URI acts as an ID for the subscription."
+        },
+
+        /* Source ID: REQ-0114 */
+        /* NLP: Any filtering criteria from below, which is included in the request, shall also be included in the response. */
+        Requirement: REQ_0114
+        RequirementClassification: mandatory
+        {
+            IF "a filtering criterion from the referenced list is included in the request" THE "same filtering criterion" SHALL be_included_in THE response
+        },
+
+        /* Source ID: REQ-0115 */
+        /* NLP: At least one of callbackReference and websockNotifConfig shall be provided by the service consumer. */
+        Requirement: REQ_0115
+        RequirementClassification: mandatory
+        {
+            THE service_consumer SHALL PROVIDE "at least one of callbackReference and websockNotifConfig"
+        },
+
+        /* Source ID: REQ-0116 */
+        /* NLP: Shall be set to "CaReconfSubscription". */
+        Requirement: REQ_0116
+        RequirementClassification: mandatory
+        {
+            THE subscriptionType SHALL be_set_to "CaReconfSubscription"
+        },
+
+        /* Source ID: REQ-0117 */
+        /* NLP: Shall be set to TRUE by the service consumer to request a test notification via HTTP on the callbackReference URI, specified in ETSI GS MEC 009 [6], as described in clause 6.12a. */
+        Requirement: REQ_0117
+        RequirementClassification: mandatory
+        {
+            IF "the service consumer requests a test notification via HTTP on the callbackReference URI" THE service_consumer SHALL set THE requestTestNotification TO "TRUE" Comment: "As specified in ETSI GS MEC 009 [6] and described in clause 6.12a."
+        },
+
+        /* Source ID: REQ-0118 */
+        /* NLP: This shall be only included in the HTTP responses and in HTTP PUT requests. */
+        Requirement: REQ_0118
+        RequirementClassification: mandatory
+        {
+            THE _links SHALL be_included_only_in "HTTP responses and HTTP PUT requests"
+        },
+
+        /* Source ID: REQ-0119 */
+        /* NLP: The URI shall be unique within the RNI API as it acts as an ID for the subscription. */
+        Requirement: REQ_0119
+        RequirementClassification: mandatory
+        {
+            THE self_URI SHALL be_unique_within THE RNI_API Comment: "The URI acts as an ID for the subscription."
+        },
+
+        /* Source ID: REQ-0120 */
+        /* NLP: Any filtering criteria from below, which is included in the request, shall also be included in the response. */
+        Requirement: REQ_0120
+        RequirementClassification: mandatory
+        {
+            IF "a filtering criterion from the referenced list is included in the request" THE "same filtering criterion" SHALL be_included_in THE response
+        },
+
+        /* Source ID: REQ-0121 */
+        /* NLP: At least one of callbackReference and websockNotifConfig shall be provided by the service consumer. */
+        Requirement: REQ_0121
+        RequirementClassification: mandatory
+        {
+            THE service_consumer SHALL PROVIDE "at least one of callbackReference and websockNotifConfig"
+        },
+
+        /* Source ID: REQ-0122 */
+        /* NLP: Shall be set to "S1BearerSubscription". */
+        Requirement: REQ_0122
+        RequirementClassification: mandatory
+        {
+            THE subscriptionType SHALL be_set_to "S1BearerSubscription"
+        },
+
+        /* Source ID: REQ-0123 */
+        /* NLP: Shall be set to TRUE by the service consumer to request a test notification via HTTP on the callbackReference URI, specified in ETSI GS MEC 009 [6], as described in clause 6.12a. */
+        Requirement: REQ_0123
+        RequirementClassification: mandatory
+        {
+            IF "the service consumer requests a test notification via HTTP on the callbackReference URI" THE service_consumer SHALL set THE requestTestNotification TO "TRUE" Comment: "As specified in ETSI GS MEC 009 [6] and described in clause 6.12a."
+        },
+
+        /* Source ID: REQ-0124 */
+        /* NLP: This shall be only included in the HTTP responses and in HTTP PUT requests. */
+        Requirement: REQ_0124
+        RequirementClassification: mandatory
+        {
+            THE _links SHALL be_included_only_in "HTTP responses and HTTP PUT requests"
+        },
+
+        /* Source ID: REQ-0125 */
+        /* NLP: The URI shall be unique within the RNI API as it acts as an ID for the subscription. */
+        Requirement: REQ_0125
+        RequirementClassification: mandatory
+        {
+            THE self_URI SHALL be_unique_within THE RNI_API Comment: "The URI acts as an ID for the subscription."
+        },
+
+        /* Source ID: REQ-0126 */
+        /* NLP: At least one of callbackReference and websockNotifConfig shall be provided by the service consumer. */
+        Requirement: REQ_0126
+        RequirementClassification: mandatory
+        {
+            THE service_consumer SHALL PROVIDE "at least one of callbackReference and websockNotifConfig"
+        },
+
+        /* Source ID: REQ-0127 */
+        /* NLP: The string shall be set according to the "subscriptionType" attribute of the associated subscription data type event defined in clause 6.3. */
+        Requirement: REQ_0127
+        RequirementClassification: mandatory
+        {
+            THE string SHALL be_set_according_to THE "subscriptionType attribute of the associated subscription data type event defined in clause 6.3"
+        },
+
+        /* Source ID: REQ-0128 */
+        /* NLP: Shall be set to "NrMeasRepUeSubscription". */
+        Requirement: REQ_0128
+        RequirementClassification: mandatory
+        {
+            THE subscriptionType SHALL be_set_to "NrMeasRepUeSubscription"
+        },
+
+        /* Source ID: REQ-0129 */
+        /* NLP: Shall be set to TRUE by the service consumer to request a test notification via HTTP on the callbackReference URI, specified in ETSI GS MEC 009 [6], as described in clause 6.12a. */
+        Requirement: REQ_0129
+        RequirementClassification: mandatory
+        {
+            IF "the service consumer requests a test notification via HTTP on the callbackReference URI" THE service_consumer SHALL set THE requestTestNotification TO "TRUE" Comment: "As specified in ETSI GS MEC 009 [6] and described in clause 6.12a."
+        },
+
+        /* Source ID: REQ-0130 */
+        /* NLP: This shall be only included in the HTTP responses and in HTTP PUT requests. */
+        Requirement: REQ_0130
+        RequirementClassification: mandatory
+        {
+            THE _links SHALL be_included_only_in "HTTP responses and HTTP PUT requests"
+        },
+
+        /* Source ID: REQ-0131 */
+        /* NLP: The URI shall be unique within the RNI API as it acts as an ID for the subscription. */
+        Requirement: REQ_0131
+        RequirementClassification: mandatory
+        {
+            THE self_URI SHALL be_unique_within THE RNI_API Comment: "The URI acts as an ID for the subscription."
+        },
+
+        /* Source ID: REQ-0132 */
+        /* NLP: Any filtering criteria from below, which is included in the request, shall also be included in the response. */
+        Requirement: REQ_0132
+        RequirementClassification: mandatory
+        {
+            IF "a filtering criterion from the referenced list is included in the request" THE "same filtering criterion" SHALL be_included_in THE response
+        },
+
+        /* Source ID: REQ-0133 */
+        /* NLP: At least one of callbackReference and websockNotifConfig shall be provided by the service consumer. */
+        Requirement: REQ_0133
+        RequirementClassification: mandatory
+        {
+            THE service_consumer SHALL PROVIDE "at least one of callbackReference and websockNotifConfig"
+        },
+
+        /* Source ID: REQ-0134 */
+        /* NLP: The attributes of the CellChangeNotification shall follow the indications provided in table 6.4.2-1. */
+        Requirement: REQ_0134
+        RequirementClassification: mandatory
+        {
+            THE CellChangeNotification_attributes SHALL follow THE "indications provided in table 6.4.2-1"
+        },
+
+        /* Source ID: REQ-0136 */
+        /* NLP: Shall be set to "CellChangeNotification". */
+        Requirement: REQ_0136
+        RequirementClassification: mandatory
+        {
+            THE notificationType SHALL be_set_to "CellChangeNotification"
+        },
+
+        /* Source ID: REQ-0147 */
+        /* NLP: The attributes of the RabEstNotification shall follow the indications provided in table 6.4.3-1. */
+        Requirement: REQ_0147
+        RequirementClassification: mandatory
+        {
+            THE RabEstNotification_attributes SHALL follow THE "indications provided in table 6.4.3-1"
+        },
+
+        /* Source ID: REQ-0149 */
+        /* NLP: Shall be set to "RabEstNotification". */
+        Requirement: REQ_0149
+        RequirementClassification: mandatory
+        {
+            THE notificationType SHALL be_set_to "RabEstNotification"
+        },
+
+        /* Source ID: REQ-0166 */
+        /* NLP: The attributes of the RabModNotification shall follow the indications provided in table 6.4.4-1. */
+        Requirement: REQ_0166
+        RequirementClassification: mandatory
+        {
+            THE RabModNotification_attributes SHALL follow THE "indications provided in table 6.4.4-1"
+        },
+
+        /* Source ID: REQ-0168 */
+        /* NLP: Shall be set to "RabModNotification". */
+        Requirement: REQ_0168
+        RequirementClassification: mandatory
+        {
+            THE notificationType SHALL be_set_to "RabModNotification"
+        },
+
+        /* Source ID: REQ-0182 */
+        /* NLP: The attributes of the RabRelNotification shall follow the indications provided in table 6.4.5-1. */
+        Requirement: REQ_0182
+        RequirementClassification: mandatory
+        {
+            THE RabRelNotification_attributes SHALL follow THE "indications provided in table 6.4.5-1"
+        },
+
+        /* Source ID: REQ-0184 */
+        /* NLP: Shall be set to "RabRelNotification". */
+        Requirement: REQ_0184
+        RequirementClassification: mandatory
+        {
+            THE notificationType SHALL be_set_to "RabRelNotification"
+        },
+
+        /* Source ID: REQ-0192 */
+        /* NLP: The attributes of the MeasRepUeNotification shall follow the indications provided in table 6.4.6-1. */
+        Requirement: REQ_0192
+        RequirementClassification: mandatory
+        {
+            THE MeasRepUeNotification_attributes SHALL follow THE "indications provided in table 6.4.6-1"
+        },
+
+        /* Source ID: REQ-0194 */
+        /* NLP: Shall be set to "MeasRepUeNotification". */
+        Requirement: REQ_0194
+        RequirementClassification: mandatory
+        {
+            THE notificationType SHALL be_set_to "MeasRepUeNotification"
+        },
+
+        /* Source ID: REQ-0251 */
+        /* NLP: The attributes of the MeasTaNotification shall follow the indications provided in table 6.4.7-1. */
+        Requirement: REQ_0251
+        RequirementClassification: mandatory
+        {
+            THE MeasTaNotification_attributes SHALL follow THE "indications provided in table 6.4.7-1"
+        },
+
+        /* Source ID: REQ-0253 */
+        /* NLP: Shall be set to "MeasTaNotification". */
+        Requirement: REQ_0253
+        RequirementClassification: mandatory
+        {
+            THE notificationType SHALL be_set_to "MeasTaNotification"
+        },
+
+        /* Source ID: REQ-0260 */
+        /* NLP: The attributes of the CaReconfNotification shall follow the indications provided in table 6.4.8-1. */
+        Requirement: REQ_0260
+        RequirementClassification: mandatory
+        {
+            THE CaReconfNotification_attributes SHALL follow THE "indications provided in table 6.4.8-1"
+        },
+
+        /* Source ID: REQ-0262 */
+        /* NLP: Shall be set to "CaReconfNotification". */
+        Requirement: REQ_0262
+        RequirementClassification: mandatory
+        {
+            THE notificationType SHALL be_set_to "CaReconfNotification"
+        },
+
+        /* Source ID: REQ-0279 */
+        /* NLP: Shall be set to "ExpiryNotification" */
+        Requirement: REQ_0279
+        RequirementClassification: mandatory
+        {
+            THE notificationType SHALL be_set_to "ExpiryNotification"
+        },
+
+        /* Source ID: REQ-0280 */
+        /* NLP: The attributes of the S1BearerNotification shall follow the indications provided in table 6.4.10-1. */
+        Requirement: REQ_0280
+        RequirementClassification: mandatory
+        {
+            THE S1BearerNotification_attributes SHALL follow THE "indications provided in table 6.4.10-1"
+        },
+
+        /* Source ID: REQ-0282 */
+        /* NLP: Shall be set to "S1BearerNotification". */
+        Requirement: REQ_0282
+        RequirementClassification: mandatory
+        {
+            THE notificationType SHALL be_set_to "S1BearerNotification"
+        },
+
+        /* Source ID: REQ-0301 */
+        /* NLP: The attributes of the NrMeasRepUeNotification shall follow the indications provided in table 6.4.11-1. */
+        Requirement: REQ_0301
+        RequirementClassification: mandatory
+        {
+            THE NrMeasRepUeNotification_attributes SHALL follow THE "indications provided in table 6.4.11-1"
+        },
+
+        /* Source ID: REQ-0303 */
+        /* NLP: Shall be set to "NrMeasRepUeNotification". */
+        Requirement: REQ_0303
+        RequirementClassification: mandatory
+        {
+            THE notificationType SHALL be_set_to "NrMeasRepUeNotification"
+        },
+
+        /* Source ID: REQ-0318 */
+        /* NLP: It shall not be included if eutraNeighCellMeasInfo is included. */
+        Requirement: REQ_0318
+        RequirementClassification: mandatory
+        {
+            IF eutraNeighCellMeasInfo IS included THE nrNeighCellMeasInfo SHALL NOT be_included
+        },
+
+        /* Source ID: REQ-0324 */
+        /* NLP: It shall not be included if nrNeighCellMeasInfo is included. */
+        Requirement: REQ_0324
+        RequirementClassification: mandatory
+        {
+            IF nrNeighCellMeasInfo IS included THE eutraNeighCellMeasInfo SHALL NOT be_included
+        },
+
+        /* Source ID: REQ-0331 */
+        /* NLP: Shall be set to "TestNotification". */
+        Requirement: REQ_0331
+        RequirementClassification: mandatory
+        {
+            THE notificationType SHALL be_set_to "TestNotification"
+        },
+
+        /* Source ID: REQ-0332 */
+        /* NLP: The simple data types defined in table 6.6.2-1 shall be supported. */
+        Requirement: REQ_0332
+        RequirementClassification: mandatory
+        {
+            THE "simple data types defined in table 6.6.2-1" SHALL be_supported
+        },
+
+        /* Source ID: REQ-0335 */
+        /* NLP: It shall comply with the provisions defined in table 6.6.3-1 and has a numeric value (0-255). */
+        Requirement: REQ_0335
+        RequirementClassification: mandatory
+        {
+            THE Trigger_enumeration SHALL satisfy "the provisions defined in table 6.6.3-1 and the numeric value constraint 0-255"
+        },
+
+        /* Source ID: REQ-0361 */
+        /* NLP: It shall comply with the provisions defined in table 6.6.4-1 and has a numeric value (0-255). */
+        Requirement: REQ_0361
+        RequirementClassification: mandatory
+        {
+            THE Trigger_enumeration SHALL satisfy "the provisions defined in table 6.6.4-1 and the numeric value constraint 0-255"
+        },
+
+        /* Source ID: REQ-0375 */
+        /* NLP: All resource URIs of this API shall have the following root: */
+        Requirement: REQ_0375
+        RequirementClassification: mandatory
+        {
+            THE "all resource URIs of this API" SHALL have THE "root referenced in the source extraction" Comment: "REQ-0375: The source extraction does not include the URI root value."
+        },
+
+        /* Source ID: REQ-0376 */
+        /* NLP: The "apiName" shall be set to "rni" and "apiVersion" shall be set to "v2" for the current version of the specification. */
+        Requirement: REQ_0376
+        RequirementClassification: mandatory
+        {
+            THE "apiName and apiVersion" SHALL be_set_to "\"rni\" and \"v2\", respectively, for the current version of the specification"
+        },
+
+        /* Source ID: REQ-0377 */
+        /* NLP: The content format of JSON shall be supported. */
+        Requirement: REQ_0377
+        RequirementClassification: mandatory
+        {
+            THE JSON_content_format SHALL be_supported
+        },
+
+        /* Source ID: REQ-0378 */
+        /* NLP: This API shall support HTTP over TLS (also known as HTTPS) using TLS version 1.2 as defined by IETF RFC 5246 [4]). */
+        Requirement: REQ_0378
+        RequirementClassification: mandatory
+        {
+            THE RNI_API SHALL support "HTTP over TLS (HTTPS) using TLS version 1.2 as defined by IETF RFC 5246 [4]"
+        },
+
+        /* Source ID: REQ-0379 */
+        /* NLP: HTTP without TLS shall not be used. */
+        Requirement: REQ_0379
+        RequirementClassification: mandatory
+        {
+            THE HTTP_without_TLS SHALL NOT be_used
+        },
+
+        /* Source ID: REQ-0380 */
+        /* NLP: Versions of TLS earlier than 1.2 shall neither be supported nor used. */
+        Requirement: REQ_0380
+        RequirementClassification: mandatory
+        {
+            THE "TLS versions earlier than 1.2" SHALL NOT be_supported_or_used
+        },
+
+        /* Source ID: REQ-0381 */
+        /* NLP: This API shall require the use of the OAuth 2.0 client credentials grant type according to IETF RFC 6749 [2] with bearer tokens according to IETF RFC 6750 [3]. */
+        Requirement: REQ_0381
+        RequirementClassification: mandatory
+        {
+            THE RNI_API SHALL require THE "use of the OAuth 2.0 client credentials grant type according to IETF RFC 6749 [2] with bearer tokens according to IETF RFC 6750 [3]"
+        },
+
+        /* Source ID: REQ-0382 */
+        /* NLP: This resource shall support the resource URI variables defined in table 7.3.2-1. */
+        Requirement: REQ_0382
+        RequirementClassification: mandatory
+        {
+            THE resource SHALL support THE "resource URI variables defined in table 7.3.2-1"
+        },
+
+        /* Source ID: REQ-0384 */
+        /* NLP: This method shall support the URI query parameters, request and response data structures, and response codes, as specified in tables 7.3.3.1-1 and 7.3.3.1-2. */
+        Requirement: REQ_0384
+        RequirementClassification: mandatory
+        {
+            THE method SHALL support THE "URI query parameters, request and response data structures, and response codes as specified in tables 7.3.3.1-1 and 7.3.3.1-2"
+        },
+
+        /* Source ID: REQ-0401 */
+        /* NLP: More information shall be provided in the "detail" attribute of the "ProblemDetails" structure. */
+        Requirement: REQ_0401
+        RequirementClassification: mandatory
+        {
+            THE additional_information SHALL be_provided_in THE "detail attribute of the ProblemDetails structure"
+        },
+
+        /* Source ID: REQ-0405 */
+        /* NLP: This resource shall support the resource URI variables defined in table 7.4.2-1. */
+        Requirement: REQ_0405
+        RequirementClassification: mandatory
+        {
+            THE resource SHALL support THE "resource URI variables defined in table 7.4.2-1"
+        },
+
+        /* Source ID: REQ-0407 */
+        /* NLP: This method shall support the URI query parameters, request and response data structures, and response codes, as specified in tables 7.4.3.1-1 and 7.4.3.1-2. */
+        Requirement: REQ_0407
+        RequirementClassification: mandatory
+        {
+            THE method SHALL support THE "URI query parameters, request and response data structures, and response codes as specified in tables 7.4.3.1-1 and 7.4.3.1-2"
+        },
+
+        /* Source ID: REQ-0413 */
+        /* NLP: More information shall be provided in the "detail" attribute of the "ProblemDetails" structure. */
+        Requirement: REQ_0413
+        RequirementClassification: mandatory
+        {
+            THE additional_information SHALL be_provided_in THE "detail attribute of the ProblemDetails structure"
+        },
+
+        /* Source ID: REQ-0417 */
+        /* NLP: This resource shall support the resource URI variables defined in table 7.5.2-1. */
+        Requirement: REQ_0417
+        RequirementClassification: mandatory
+        {
+            THE resource SHALL support THE "resource URI variables defined in table 7.5.2-1"
+        },
+
+        /* Source ID: REQ-0419 */
+        /* NLP: This method shall support the URI query parameters, request and response data structures, and response codes, as specified in tables 7.5.3.1-1 and 7.5.3.1-2. */
+        Requirement: REQ_0419
+        RequirementClassification: mandatory
+        {
+            THE method SHALL support THE "URI query parameters, request and response data structures, and response codes as specified in tables 7.5.3.1-1 and 7.5.3.1-2"
+        },
+
+        /* Source ID: REQ-0431 */
+        /* NLP: More information shall be provided in the "detail" attribute of the "ProblemDetails" structure. */
+        Requirement: REQ_0431
+        RequirementClassification: mandatory
+        {
+            THE additional_information SHALL be_provided_in THE "detail attribute of the ProblemDetails structure"
+        },
+
+        /* Source ID: REQ-0435 */
+        /* NLP: This resource shall support the resource URI variables defined in table 7.5a.2-1. */
+        Requirement: REQ_0435
+        RequirementClassification: mandatory
+        {
+            THE resource SHALL support THE "resource URI variables defined in table 7.5a.2-1"
+        },
+
+        /* Source ID: REQ-0437 */
+        /* NLP: This method shall support the URI query parameters, request and response data structures, and response codes, as specified in tables 7.5a.3.1-1 and 7.5a.3.1-2. */
+        Requirement: REQ_0437
+        RequirementClassification: mandatory
+        {
+            THE method SHALL support THE "URI query parameters, request and response data structures, and response codes as specified in tables 7.5a.3.1-1 and 7.5a.3.1-2"
+        },
+
+        /* Source ID: REQ-0481 */
+        /* NLP: More information shall be provided in the "detail" attribute of the "ProblemDetails" structure. */
+        Requirement: REQ_0481
+        RequirementClassification: mandatory
+        {
+            THE additional_information SHALL be_provided_in THE "detail attribute of the ProblemDetails structure"
+        },
+
+        /* Source ID: REQ-0486 */
+        /* NLP: This resource shall support the resource URI variables defined in table 7.6.2-1. */
+        Requirement: REQ_0486
+        RequirementClassification: mandatory
+        {
+            THE resource SHALL support THE "resource URI variables defined in table 7.6.2-1"
+        },
+
+        /* Source ID: REQ-0488 */
+        /* NLP: This method shall support the URI query parameters, request and response data structures, and response codes, as specified in tables 7.6.3.1-1 and 7.6.3.1-2. */
+        Requirement: REQ_0488
+        RequirementClassification: mandatory
+        {
+            THE method SHALL support THE "URI query parameters, request and response data structures, and response codes as specified in tables 7.6.3.1-1 and 7.6.3.1-2"
+        },
+
+        /* Source ID: REQ-0494 */
+        /* NLP: More information shall be provided in the "detail" attribute of the "ProblemDetails" structure. */
+        Requirement: REQ_0494
+        RequirementClassification: mandatory
+        {
+            THE additional_information SHALL be_provided_in THE "detail attribute of the ProblemDetails structure"
+        },
+
+        /* Source ID: REQ-0498 */
+        /* NLP: This method shall support the request and response data structures, and response codes, as specified in table 7.6.3.4-1. */
+        Requirement: REQ_0498
+        RequirementClassification: mandatory
+        {
+            THE method SHALL support THE "request and response data structures, and response codes as specified in table 7.6.3.4-1"
+        },
+
+        /* Source ID: REQ-0501 */
+        /* NLP: the resource URI shall be returned in the HTTP Location header field. */
+        Requirement: REQ_0501
+        RequirementClassification: mandatory
+        {
+            THE resource_URI SHALL be_returned_in THE HTTP_Location_header_field
+        },
+
+        /* Source ID: REQ-0505 */
+        /* NLP: More information shall be provided in the "detail" attribute of the "ProblemDetails" structure. */
+        Requirement: REQ_0505
+        RequirementClassification: mandatory
+        {
+            THE additional_information SHALL be_provided_in THE "detail attribute of the ProblemDetails structure"
+        },
+
+        /* Source ID: REQ-0511 */
+        /* NLP: This resource shall support the resource URI variables defined in table 7.8.2-1. */
+        Requirement: REQ_0511
+        RequirementClassification: mandatory
+        {
+            THE resource SHALL support THE "resource URI variables defined in table 7.8.2-1"
+        },
+
+        /* Source ID: REQ-0514 */
+        /* NLP: This method shall support the URI query parameters, request and response data structures, and response codes, as specified in tables 7.8.3.1-1 and 7.8.3.1-2. */
+        Requirement: REQ_0514
+        RequirementClassification: mandatory
+        {
+            THE method SHALL support THE "URI query parameters, request and response data structures, and response codes as specified in tables 7.8.3.1-1 and 7.8.3.1-2"
+        },
+
+        /* Source ID: REQ-0519 */
+        /* NLP: More information shall be provided in the "detail" attribute of the "ProblemDetails" structure. */
+        Requirement: REQ_0519
+        RequirementClassification: mandatory
+        {
+            THE additional_information SHALL be_provided_in THE "detail attribute of the ProblemDetails structure"
+        },
+
+        /* Source ID: REQ-0523 */
+        /* NLP: This method shall support the URI query parameters, request and response data structures, and response codes, as specified in tables 7.8.3.2-1 and 7.8.3.2-2. */
+        Requirement: REQ_0523
+        RequirementClassification: mandatory
+        {
+            THE method SHALL support THE "URI query parameters, request and response data structures, and response codes as specified in tables 7.8.3.2-1 and 7.8.3.2-2"
+        },
+
+        /* Source ID: REQ-0529 */
+        /* NLP: More information shall be provided in the "detail" attribute of the "ProblemDetails" structure. */
+        Requirement: REQ_0529
+        RequirementClassification: mandatory
+        {
+            THE additional_information SHALL be_provided_in THE "detail attribute of the ProblemDetails structure"
+        },
+
+        /* Source ID: REQ-0535 */
+        /* NLP: This method shall support the URI query parameters, request and response data structures, and response codes, as specified in tables 7.8.3.5-1 and 7.8.3.5-2. */
+        Requirement: REQ_0535
+        RequirementClassification: mandatory
+        {
+            THE method SHALL support THE "URI query parameters, request and response data structures, and response codes as specified in tables 7.8.3.5-1 and 7.8.3.5-2"
+        },
+
+        /* Source ID: REQ-0538 */
+        /* NLP: More information shall be provided in the "detail" attribute of the "ProblemDetails" structure. */
+        Requirement: REQ_0538
+        RequirementClassification: mandatory
+        {
+            THE additional_information SHALL be_provided_in THE "detail attribute of the ProblemDetails structure"
+        }
+
+    ]
+}
