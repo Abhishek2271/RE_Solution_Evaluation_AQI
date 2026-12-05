@@ -64,3 +64,23 @@ python -m requirements_web_ui --port 8766
 ```
 
 **Extraction and LESS generation require a valid OpenRouter API key and model configuration in .env**
+
+## Generate your coverage grid.
+
+Below is a sample coverage grid generated within our use case
+
+<p align="center">
+  <img src="./_images/coverage_grid.png" alt="Solution--task coverage.">
+  <br>
+  <em>Figure 3. solution-task coverage heat map.</em>
+</p>
+
+
+You can generate these grids by using your evaluation workbook.
+
+#### Steps:
+1. goto /Graphics/CoverageGrid
+2. Execute python command:  
+```bash
+Python coverage_grid.py WP3_evaluation_matrix.xlsx
+```
