@@ -17,16 +17,22 @@ The evaluation follows six steps (Figure 1). Each step is recorded in one or mor
 5.	**Filtering, scoring and ranking.** For each task, the solutions that pass the filter criteria (partial/full fit and Research prototype/ mature solution) are scored and ranked (Scoring Table, workbook Table 8).
 6.	**Recommendation.** The best-ranked candidates (top 3) and a coverage status are reported for each task (Recommendation, workbook Table 9).
 
-![Application screenshot](./_images/eval_process.png)
-*Figure 1. The six-step evaluation process. The table numbers correspond to the tables in the workbook*
+<p align="center">
+  <img src="./_images/eval_process.png" alt="The six-step evaluation process. The table numbers correspond to the tables in the workbook">
+  <br>
+  <em>Figure 1. The six-step evaluation process. The table numbers correspond to the tables in the workbook.</em>
+</p>
 
 The **User_Guide.docx** explains in detail about how to use the workbook tables and get scoring, ranking, and recommendations.
 
 ## Prototype pipeline
 
-![Application screenshot](./_images/workflow.png)
+<p align="center">
+  <img src="./_images/workflow.png" alt="Pipeline execution stages.">
+  <br>
+  <em>Figure 2. Pipeline execution stages.</em>
+</p>
 
-*Figure 2. Pipeline execution stages.*
 
 To assess whether the method's recommendations can be put into practice, we implement a Python-based prototype pipeline built mainly from the recommended solutions. Since we publish the pipeline as code, we use mainly open-source software. The pipeline does not cover all 22 RE tasks; we only choose tasks that address the main needs of the use case: requirement extraction, classification , structuring, and change management. 
 
