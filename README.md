@@ -18,12 +18,15 @@ The evaluation follows six steps (Figure 1). Each step is recorded in one or mor
 6.	**Recommendation.** The best-ranked candidates (top 3) and a coverage status are reported for each task (Recommendation, workbook Table 9).
 
 ![Application screenshot](./_images/eval_process.png)
+*Figure 1. The six-step evaluation process. The table numbers correspond to the tables in the workbook*
 
 The **User_Guide.docx** explains in detail about how to use the workbook tables and get scoring, ranking, and recommendations.
 
 ## Prototype pipeline
 
 ![Application screenshot](./_images/workflow.png)
+
+*Figure 2. Pipeline execution stages.*
 
 To assess whether the method's recommendations can be put into practice, we implement a Python-based prototype pipeline built mainly from the recommended solutions. Since we publish the pipeline as code, we use mainly open-source software. The pipeline does not cover all 22 RE tasks; we only choose tasks that address the main needs of the use case: requirement extraction, classification , structuring, and change management. 
 
@@ -35,7 +38,7 @@ The pipeline executes in four stages:
 3. **Structuring and formalisation.** The natural language requirements are translated into LESS-formatted requirements. Language for Embedded Safety and Security (LESS) is a domain-specific language for expressing requirements. Thus, the requirements are formalised and machine-readable and can therefore serve as input for verification and validation activities like technical specification creation. For 50 of the 466 statements, the translation produced syntactically invalid LESS requirements; the remaining 416 requirements were syntactically valid.
 4. **Change monitoring.** The monitoring service polls the source location at a defined interval. When a new PDF appears in the location or an existing one changes, Docling parses it, and the service compares the extracted numbered clauses with the previous version to find new or changed clauses. Since every generated requirement is linked to its source clause, changed clauses are traced to the requirements they affect. The service then lists the impacted requirements.
 
-### Running the protype
+### Running the prototype
 The application provides a web interface which can be use to:
 1. Upload input documents (currently on pdf is supported),
 2. Start processing (extract text, generate requirements),
@@ -44,10 +47,14 @@ The application provides a web interface which can be use to:
 5. View converted requirements
 
 #### To run the web application:
-1. Install all dependencies:
-```python -m pip install -r requirements.txt```
+1. Install all dependencies:  
+```bash
+python -m pip install -r requirements.txt
+```
 
-2. Start web service
-```python -m requirements_web_ui --port 8766```
+2. Start web service:  
+```bash
+python -m requirements_web_ui --port 8766
+```
 
 **Extraction and LESS generation require a valid OpenRouter API key and model configuration in .env**
